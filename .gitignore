@@ -1,0 +1,12 @@
+# Dependências e caches de Node/Remotion (contêm arquivos > 100 MB, recriáveis via npm install)
+node_modules/
+.npm-cache/
+
+# Worktrees do repositório pai BragaStudio (não pertencem a videos/)
+.claude/worktrees/
+
+# Temporários de sistema e Python
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

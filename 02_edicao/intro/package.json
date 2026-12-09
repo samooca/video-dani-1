@@ -1,0 +1,19 @@
+{
+  "name": "intro-elza",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts IntroElza out/intro-elza_master.mp4 --codec h264 --crf 14 --pixel-format yuv420p",
+    "stills": "remotion still src/index.ts IntroElza out/quadro-3s.png --frame 90"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "remotion": "4.0.549",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/react": "19.1.8"
+  }
+}

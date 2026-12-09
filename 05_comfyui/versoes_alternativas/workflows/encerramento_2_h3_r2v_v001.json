@@ -1,0 +1,140 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": ["1", 0],
+      "lora_name": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "5": {
+    "class_type": "VHS_LoadVideoPath",
+    "inputs": {
+      "video": "c:\\IA-LAB\\projects\\BragaStudio\\clientes\\dani_eventos\\videos\\01_midia\\assets\\ref_novas\\encerramento_2.mp4",
+      "force_rate": 24,
+      "custom_width": 576,
+      "custom_height": 1024,
+      "frame_load_cap": 107,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "None"
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dani_elza_alt/encerramento_2_q060.png"
+    }
+  },
+  "7": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dani_elza_alt/encerramento_2_q118.png"
+    }
+  },
+  "8": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": ["2", 0],
+      "vae": ["3", 0],
+      "ref_images.ref_image_0": ["6", 0],
+      "ref_images.ref_image_1": ["7", 0],
+      "ref_videos.ref_video_0": ["5", 0],
+      "prompt": "Create an alternative luxury vertical 9:16 closing animation inspired by the graceful botanical spiral motion of <Video 1> and preserving the exact visual identity of <Picture 1> and <Picture 2>. Deep matte charcoal-dark radial vignette background with no border, no stripes, and no citrus fruits. Centered editorial italic serif typography reading \"Amor\" in sculpted warm bronze-gold metallic relief with delicate symmetric golden filigree ornaments above and below, exactly matching the spelling, proportions, and finish of <Picture 2>. Starting from a serene dark vignette, a soft luminous wind ribbon sweeps fresh painterly green citrus leaves and white orange-blossom flowers in 3D depth with shallow depth of field around \"Amor\" as in <Picture 1>, with a gentle warm specular light sweep across the golden letters, gradually decelerating into a balanced, calm open elliptical floral wreath framing the crisp, perfectly legible word \"Amor\" as in <Picture 2>. Static front-facing camera, smooth 24fps cinematic motion, no extra text, no watermarks.",
+      "width": 576,
+      "height": 1024,
+      "length": 124,
+      "ref_image_size": "match"
+    }
+  },
+  "9": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "10": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": ["4", 0],
+      "scheduler": "beta",
+      "steps": 8,
+      "denoise": 1.0
+    }
+  },
+  "11": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": ["4", 0],
+      "conditioning": ["8", 0]
+    }
+  },
+  "12": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 702001
+    }
+  },
+  "13": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": ["12", 0],
+      "guider": ["11", 0],
+      "sampler": ["9", 0],
+      "sigmas": ["10", 0],
+      "latent_image": ["8", 1]
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["13", 0],
+      "vae": ["3", 0]
+    }
+  },
+  "15": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": ["14", 0],
+      "batch_index": 0,
+      "length": 120
+    }
+  },
+  "16": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": ["15", 0],
+      "fps": 24.0
+    }
+  },
+  "17": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": ["16", 0],
+      "filename_prefix": "dani-eventos/elza_demo_encerramento_2_h3_v001",
+      "format": "mp4",
+      "codec": "h264"
+    }
+  }
+}
